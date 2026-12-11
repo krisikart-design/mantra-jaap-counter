@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mantra Jaap Counter – online mala counter (108 beads) for naam jaap</title>
+<meta name="description" content="Free online mantra jaap counter: tap or press space for each chant, counts 108 beads per mala, tracks malas and your daily target, and saves your count.">
+<style>
+:root{--b:#B23A0E;--a:#F4A300;--soft:#fff3e6;--ink:#1f2333;--mu:#5f6368;--ln:#e3e5ea;--bg:#f7f7fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.c{max-width:900px;margin:0 auto;padding:22px 16px 40px}h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .25em;color:var(--b)}
+.lead{color:var(--mu);margin:0 0 16px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+input,select,textarea{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}textarea{min-height:120px}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid var(--b);outline-offset:1px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;background:var(--b);color:#fff}button.ghost{background:var(--soft);color:var(--b)}
+.big{font-size:2.1rem;font-weight:800;color:var(--b);line-height:1.15}.note{font-size:.88rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.stat{background:var(--soft);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.2rem}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 8px;border:1px solid var(--ln);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.best td{background:#e9f7ee;font-weight:700}
+a{color:var(--b)}.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}.btn.alt{background:var(--a);color:#2a1a00}
+.foot{font-size:.88rem;color:var(--mu);text-align:center;margin-top:18px}.hide{display:none}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.c{max-width:none;padding:0}}
+
+</style>
+</head>
+<body>
+<div class="c">
+<h1>📿 Mantra Jaap Counter</h1>
+<p class="lead">Tap the big button (or press the space bar) for each chant. The counter completes a mala every 108 counts, tracks your target and remembers your total.</p>
+<div class="card" style="text-align:center"><div class="note" id="mn">Om Namah Shivaya</div>
+<button id="tap" type="button" style="width:220px;height:220px;border-radius:50%;font-size:3rem;margin:14px auto;display:block" aria-label="Count one chant"><span id="bead">0</span><br><span style="font-size:1rem;font-weight:600">of 108</span></button>
+<div class="stats"><div class="stat"><span class="note">Malas today</span><b id="ml">0</b></div><div class="stat"><span class="note">Total chants today</span><b id="tt">0</b></div><div class="stat"><span class="note">Target</span><b id="tg">–</b></div></div>
+<p class="note" id="msg" aria-live="polite"></p></div>
+<div class="card noprint"><div class="row"><div style="grid-column:span 2"><label for="mt">Mantra (optional)</label><input id="mt" value="Om Namah Shivaya" maxlength="60"></div>
+<div><label for="bd">Beads per mala</label><select id="bd"><option>108</option><option>54</option><option>27</option></select></div>
+<div><label for="tm">Target malas</label><input id="tm" type="number" min="0" value="11"></div>
+<div><button class="ghost" id="un" type="button">Undo 1</button></div><div><button class="ghost" id="rs" type="button">Reset today</button></div></div>
+<p class="note">The count is saved in this browser only. Your phone vibrates (if supported) when a mala is complete.</p></div>
+<div class="card noprint"><b>From HindusGod</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="https://hindusgod.com/mantras-and-stotras/">Mantras & stotras</a> <a class="btn alt" href="https://hindusgod.com/shop/">Tulsi malas & puja items</a> </div></div>
+<p class="foot">Free open-source tool by <a href="https://hindusgod.com/">HindusGod</a>. <a class="noprint" href="https://github.com/krisikart-design/mantra-jaap-counter">Code on GitHub</a></p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K="hg-jaap-v1",S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var today=new Date().toISOString().slice(0,10);if(S.day!==today){S.day=today;S.n=0;}if(S.mt)$("mt").value=S.mt;if(S.bd)$("bd").value=S.bd;if(S.tm!=null)$("tm").value=S.tm;
+function draw(){var b=+$("bd").value,t=+$("tm").value||0,ml=Math.floor(S.n/b);$("bead").textContent=S.n%b;$("ml").textContent=ml;$("tt").textContent=S.n.toLocaleString("en-IN");$("tg").textContent=t?ml+" / "+t+" malas":"–";$("mn").textContent=$("mt").value;
+$("bead").nextSibling.nextSibling.textContent="of "+b;S.mt=$("mt").value;S.bd=b;S.tm=t;localStorage.setItem(K,JSON.stringify(S));}
+function inc(){S.n++;var b=+$("bd").value;if(S.n%b===0){$("msg").textContent="Mala "+(S.n/b)+" complete 🙏";if(navigator.vibrate)navigator.vibrate(200);if(+$("tm").value&&S.n/b===+$("tm").value)$("msg").textContent="Target of "+$("tm").value+" malas reached 🙏";}draw();}
+$("tap").addEventListener("click",inc);document.addEventListener("keydown",function(e){if(e.code==="Space"&&e.target.tagName!=="INPUT"){e.preventDefault();inc();}});
+$("un").addEventListener("click",function(){if(S.n>0)S.n--;draw();});$("rs").addEventListener("click",function(){S.n=0;$("msg").textContent="";draw();});
+document.addEventListener("input",draw);document.addEventListener("change",draw);draw();
+})();
+</script>
+</body>
+</html>
